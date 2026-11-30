@@ -148,13 +148,11 @@
                     
                     const sheetAccount = cleanCell(cols[1]).toLowerCase();
                     const sheetPhone = cols[2] ? cleanCell(cols[2]).replace(/-/g, "") : "";
-                    const cleanInput = inputValue.replace(/-/g, "");
 
-                    if(currentSearchType === 'account' && sheetAccount === cleanInput) {
-                        matchedOrders.push(cols.map(c => cleanCell(c)));
-                    } else if(currentSearchType === 'phone' && sheetPhone === cleanInput) {
-                        matchedOrders.push(cols.map(c => cleanCell(c)));
-                    }
+                if (currentSearchType === 'account' && sheetAccount === inputValue) {
+                    matchedOrders.push(cols.map(c => cleanCell(c)));} 
+                else if (currentSearchType === 'phone' && sheetPhone === inputValue.replace(/-/g, "")) 
+                {matchedOrders.push(cols.map(c => cleanCell(c)));}
                 }
 
                 if(matchedOrders.length > 0) {
