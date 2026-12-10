@@ -46,43 +46,43 @@
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4">
 
-    <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+    <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100">
         
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold tracking-wide mb-3" style="color: #8C6239;">ระบบเช็คสถานะ</h1>
+        <div class="text-center mb-6">
+            <h1 class="text-2xl font-bold tracking-wide mb-2.5" style="color: #8C6239;">ระบบเช็คสถานะ</h1>
             
-            <div class="inline-block px-5 py-1.5 rounded-full border shadow-sm" style="background-color: #FFF5F7; border-color: #FFE5EC;">
-                <span class="text-sm font-semibold tracking-wider" style="color: #8C6239;">FPKxRAINNN</span>
+            <div class="inline-block px-4 py-1 rounded-full border shadow-sm" style="background-color: #FFF5F7; border-color: #FFE5EC;">
+                <span class="text-xs font-semibold tracking-wider" style="color: #8C6239;">FPKxRAINNN</span>
             </div>
         </div>
 
-        <div class="flex p-1 rounded-xl mb-6" style="background-color: #F7F4EF;">
-            <button id="tab-account" onclick="switchTab('account')" class="flex-1 py-2 text-sm font-medium rounded-lg transition-all focus:outline-none" style="background-color: #FFD1DC; color: #8C6239;">
+        <div class="flex p-1 rounded-xl mb-5" style="background-color: #F7F4EF;">
+            <button id="tab-account" onclick="switchTab('account')" class="flex-1 py-2 text-xs font-medium rounded-lg transition-all focus:outline-none" style="background-color: #FFD1DC; color: #8C6239;">
                 ชื่อแอคเค้าท์
             </button>
-            <button id="tab-phone" onclick="switchTab('phone')" class="flex-1 py-2 text-sm font-medium rounded-lg transition-all focus:outline-none" style="color: #BC9B8B;">
+            <button id="tab-phone" onclick="switchTab('phone')" class="flex-1 py-2 text-xs font-medium rounded-lg transition-all focus:outline-none" style="color: #BC9B8B;">
                 เบอร์โทรศัพท์
             </button>
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-3.5">
             <input type="text" id="search-input" placeholder="กรอกชื่อแอคเค้าท์ของคุณ" 
-                   class="w-full px-4 py-3 border rounded-xl focus:outline-none text-base transition-all" style="background-color: #FDFBF7; border-color: #EADCC9; color: #8C6239;">
+                   class="w-full px-4 py-2.5 border rounded-xl focus:outline-none text-sm transition-all" style="background-color: #FDFBF7; border-color: #EADCC9; color: #8C6239;">
             
-            <button id="search-btn" onclick="searchOrder()" class="w-full py-3.5 font-medium rounded-xl shadow-sm transition-all flex justify-center items-center focus:outline-none" style="background-color: #FFD1DC; color: #8C6239;">
+            <button id="search-btn" onclick="searchOrder()" class="w-full py-3 text-sm font-medium rounded-xl shadow-sm transition-all flex justify-center items-center focus:outline-none" style="background-color: #FFD1DC; color: #8C6239;">
                 <span id="btn-text"><b>ตรวจสอบสถานะ</b></span>
             </button>
         </div>
 
-        <div id="orders-container" class="space-y-8 mt-8"></div>
+        <div id="orders-container" class="space-y-6 mt-6"></div>
 
-        <div id="error-box" class="hidden mt-6 text-center text-sm p-3 rounded-xl border" style="color: #D16D6D; background-color: #FFF5F5; border-color: #FFE5EC;">
+        <div id="error-box" class="hidden mt-5 text-center text-xs p-3 rounded-xl border" style="color: #D16D6D; background-color: #FFF5F5; border-color: #FFE5EC;">
             ไม่พบข้อมูลออเดอร์ของคุณ กรุณาตรวจสอบข้อมูลอีกครั้งค่ะ
         </div>
 
     </div>
 
-    <p class="text-xs mt-6" style="color: #BC9B8B;">© 2026 FPKxRAINNN. All rights reserved.</p>
+    <p class="text-xs mt-5" style="color: #BC9B8B;">© 2026 FPKxRAINNN. All rights reserved.</p>
 
     <script>
         const SHEET_ID = "15D9UCheHWBbkSbkCBZpMc-wx_T7uMn3KDKBFb-LqhC4";
@@ -149,10 +149,11 @@
                     const sheetAccount = cleanCell(cols[1]).toLowerCase();
                     const sheetPhone = cols[2] ? cleanCell(cols[2]).replace(/-/g, "") : "";
 
-                if (currentSearchType === 'account' && sheetAccount === inputValue) {
-                    matchedOrders.push(cols.map(c => cleanCell(c)));} 
-                else if (currentSearchType === 'phone' && sheetPhone === inputValue.replace(/-/g, "")) 
-                {matchedOrders.push(cols.map(c => cleanCell(c)));}
+                    if(currentSearchType === 'account' && sheetAccount === inputValue) {
+                        matchedOrders.push(cols.map(c => cleanCell(c)));
+                    } else if(currentSearchType === 'phone' && sheetPhone === inputValue.replace(/-/g, "")) {
+                        matchedOrders.push(cols.map(c => cleanCell(c)));
+                    }
                 }
 
                 if(matchedOrders.length > 0) {
@@ -184,92 +185,98 @@
                         }
 
                         const orderHtml = `
-                            <div class="pt-6 border-t space-y-5" style="border-color: #F7F4EF;">
+                            <div class="pt-5 border-t space-y-4" style="border-color: #F7F4EF;">
                                 <div class="text-xs font-bold px-1" style="color: #8C6239;">📦 ออเดอร์ที่ ${index + 1}</div>
                                 
-                                <div class="p-4 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
+                                <div class="p-3.5 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
                                     <div>
                                         <p class="text-xs font-medium uppercase tracking-wider" style="color: #BC9B8B;">วันที่สั่งซื้อ</p>
-                                        <p class="text-base font-medium mt-1" style="color: #8C6239;">${date}</p>
+                                        <p class="text-sm font-medium mt-0.5" style="color: #8C6239;">${date}</p>
                                     </div>
                                 </div>
 
-                                <div id="eta-box-${index}" class="${etaChinaToThai ? '' : 'hidden'} p-4 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
+                                <div id="eta-box-${index}" class="${etaChinaToThai ? '' : 'hidden'} p-3.5 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
                                     <div>
                                         <p class="text-xs font-medium uppercase tracking-wider" style="color: #BC9B8B;">✈️ คาดว่าจะถึงไทย</p>
-                                        <p class="text-base font-medium mt-1" style="color: #8C6239;">${etaChinaToThai || '-'}</p>
+                                        <p class="text-sm font-medium mt-0.5" style="color: #8C6239;">${etaChinaToThai || '-'}</p>
                                     </div>
                                 </div>
 
-                                <div class="p-4 rounded-xl border" style="background-color: #FFF5F7; border-color: #FFE5EC;">
+                                <div class="p-3.5 rounded-xl border" style="background-color: #FFF5F7; border-color: #FFE5EC;">
                                     <p class="text-xs font-medium uppercase tracking-wider" style="color: #BC9B8B;">สินค้าของคุณ</p>
-                                    <p class="text-base font-medium mt-1" style="color: #8C6239;">${product}</p>
+                                    <p class="text-sm font-medium mt-0.5" style="color: #8C6239;">${product}</p>
                                 </div>
 
-                                <div class="p-4 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
+                                <div class="p-3.5 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
                                     <div>
                                         <p class="text-xs font-medium uppercase tracking-wider" style="color: #BC9B8B;">การชำระเงิน</p>
-                                        <p class="text-base font-semibold mt-1" style="color: #8C6239;">${payStatus}</p>
+                                        <p class="text-sm font-semibold mt-0.5" style="color: #8C6239;">${payStatus}</p>
                                     </div>
-                                    <span class="px-3 py-1 rounded-full text-xs font-medium" style="${badgeColor}">${badgeText}</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-medium" style="${badgeColor}">${badgeText}</span>
                                 </div>
 
-                                <div id="balance-box-${index}" class="${(isDeposit && !isPaid && remainingBalance) ? '' : 'hidden'} p-4 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
+                                <div id="balance-box-${index}" class="${(isDeposit && !isPaid && remainingBalance) ? '' : 'hidden'} p-3.5 rounded-xl border flex justify-between items-center" style="background-color: #FDFBF7; border-color: #F3EBE1;">
                                     <div>
                                         <p class="text-xs font-medium uppercase tracking-wider" style="color: #BC9B8B;">💰 ยอดค้างชำระ</p>
-                                        <p class="text-base font-bold mt-1" style="color: #8C6239;">${remainingBalance} บาท</p>
+                                        <p class="text-sm font-bold mt-0.5" style="color: #8C6239;">${remainingBalance} บาท</p>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <p class="text-xs font-medium uppercase tracking-wider mb-4" style="color: #BC9B8B;">สถานะสินค้าล่าสุด</p>
-                                    <div class="space-y-6 pl-2">
+                                    <p class="text-xs font-medium uppercase tracking-wider mb-3" style="color: #BC9B8B;">สถานะสินค้าล่าสุด</p>
+                                    <div class="space-y-5 pl-2">
+                                        <!-- Step 1 -->
                                         <div class="relative flex items-start">
                                             <div class="vertical-line"></div>
                                             <div id="line-p1-${index}" class="vertical-line-progress"></div>
                                             <div id="step-1-${index}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs text-white z-10 transition-all" style="background-color: #F7F4EF; border-color: #EADCC9;"></div>
-                                            <div class="ml-4"><p id="txt-1-${index}" class="text-sm font-medium" style="color: #BC9B8B;">สั่งผลิตเรียบร้อย</p></div>
+                                            <div class="ml-3.5"><p id="txt-1-${index}" class="text-xs font-medium" style="color: #BC9B8B;">สั่งผลิตเรียบร้อย</p></div>
                                         </div>
+                                        <!-- Step 2 -->
                                         <div class="relative flex items-start">
                                             <div class="vertical-line"></div>
                                             <div id="line-p2-${index}" class="vertical-line-progress"></div>
                                             <div id="step-2-${index}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs text-white z-10 transition-all" style="background-color: #F7F4EF; border-color: #EADCC9;"></div>
-                                            <div class="ml-4"><p id="txt-2-${index}" class="text-sm font-medium" style="color: #BC9B8B;">ผลิตเสร็จ กำลังส่งไปโกดังจีน</p></div>
+                                            <div class="ml-3.5"><p id="txt-2-${index}" class="text-xs font-medium" style="color: #BC9B8B;">ผลิตเสร็จ กำลังส่งไปโกดังจีน</p></div>
                                         </div>
+                                        <!-- Step 3 -->
                                         <div class="relative flex items-start">
                                             <div class="vertical-line"></div>
                                             <div id="line-p3-${index}" class="vertical-line-progress"></div>
                                             <div id="step-3-${index}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs text-white z-10 transition-all" style="background-color: #F7F4EF; border-color: #EADCC9;"></div>
-                                            <div class="ml-4"><p id="txt-3-${index}" class="text-sm font-medium" style="color: #BC9B8B;">กำลังส่งมายังไทย</p></div>
+                                            <div class="ml-3.5"><p id="txt-3-${index}" class="text-xs font-medium" style="color: #BC9B8B;">กำลังส่งมายังไทย</p></div>
                                         </div>
+                                        <!-- Step 4 -->
                                         <div class="relative flex items-start">
                                             <div class="vertical-line"></div>
                                             <div id="line-p4-${index}" class="vertical-line-progress"></div>
                                             <div id="step-4-${index}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs text-white z-10 transition-all" style="background-color: #F7F4EF; border-color: #EADCC9;"></div>
-                                            <div class="ml-4"><p id="txt-4-${index}" class="text-sm font-medium" style="color: #BC9B8B;">ของถึงโกดังไทย</p></div>
+                                            <div class="ml-3.5"><p id="txt-4-${index}" class="text-xs font-medium" style="color: #BC9B8B;">ของถึงโกดังไทย</p></div>
                                         </div>
+                                        <!-- Step 5 -->
                                         <div class="relative flex items-start">
                                             <div class="vertical-line"></div>
                                             <div id="line-p5-${index}" class="vertical-line-progress"></div>
                                             <div id="step-5-${index}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs text-white z-10 transition-all" style="background-color: #F7F4EF; border-color: #EADCC9;"></div>
-                                            <div class="ml-4"><p id="txt-5-${index}" class="text-sm font-medium" style="color: #BC9B8B;">ของถึงร้านรอจัดส่ง</p></div>
+                                            <div class="ml-3.5"><p id="txt-5-${index}" class="text-xs font-medium" style="color: #BC9B8B;">ของถึงร้านรอจัดส่ง</p></div>
                                         </div>
+                                        <!-- Step 6 -->
                                         <div class="relative flex items-start">
                                             <div id="step-6-${index}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs text-white z-10 transition-all" style="background-color: #F7F4EF; border-color: #EADCC9;"></div>
-                                            <div class="ml-4"><p id="txt-6-${index}" class="text-sm font-medium" style="color: #BC9B8B;">จัดส่งเรียบร้อย</p></div>
+                                            <div class="ml-3.5"><p id="txt-6-${index}" class="text-xs font-medium" style="color: #BC9B8B;">จัดส่งเรียบร้อย</p></div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div id="tracking-box-${index}" class="hidden p-4 rounded-xl border flex justify-between items-center" style="background-color: #FFF5F7; border-color: #FFE5EC;">
+                                <div id="tracking-box-${index}" class="hidden p-3.5 rounded-xl border flex justify-between items-center" style="background-color: #FFF5F7; border-color: #FFE5EC;">
                                     <div>
                                         <p class="text-xs font-medium uppercase tracking-wider" style="color: #BC9B8B;">🚚 บริการขนส่ง: <span class="font-bold" style="color: #8C6239;">${courier}</span></p>
-                                        <p id="res-tracking-${index}" class="text-base font-bold mt-0.5" style="color: #8C6239;">${tracking}</p>
+                                        <p id="res-tracking-${index}" class="text-sm font-bold mt-0.5" style="color: #8C6239;">${tracking}</p>
                                     </div>
                                     <button onclick="copyTracking('${tracking}')" class="text-xs bg-white border px-3 py-1.5 rounded-lg transition-all focus:outline-none" style="border-color: #FFE5EC; color: #8C6239;">คัดลอก</button>
                                 </div>
 
-                                <div id="note-box-${index}" class="hidden p-4 rounded-xl text-xs leading-relaxed" style="background-color: #F7F4EF; color: #8C6239;">
+                                <div id="note-box-${index}" class="hidden p-3.5 rounded-xl text-xs leading-relaxed" style="background-color: #F7F4EF; color: #8C6239;">
                                     <strong>หมายเหตุ:</strong> <span>${note}</span>
                                 </div>
                             </div>
