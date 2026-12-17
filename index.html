@@ -167,11 +167,12 @@
 
                         const isCustoms = shippingStatus === "สินค้าติดด่านตรวจสอบ";
                         const statusBoxStyle = isCustoms
-                            ? "background-color: #FFF8EB; border-color: #F6D8A8;"
-                            : "background-color: #FDFBF7; border-color: #F3EBE1;";
-                        const statusTextStyle = isCustoms
-                            ? "color: #B06000;"
-                            : "color: #8C6239;";
+                            ? "background-color: #FFD1DC; border-color: #F9B8C6;"
+                            : "background-color: #FFF5F7; border-color: #FFE5EC;";
+                        const statusLabelStyle = isCustoms
+                            ? "color: #8C6239;"
+                            : "color: #BC9B8B;";
+                        const statusTextStyle = "color: #8C6239;";
 
                         const orderHtml = `
                             <div class="pt-4 border-t space-y-3" style="border-color: #F7F4EF;">
@@ -213,10 +214,10 @@
 
                                 <div class="px-3.5 py-2.5 rounded-xl border flex justify-between items-center" style="${statusBoxStyle}">
                                     <div>
-                                        <p class="uppercase tracking-wider" style="color: #BC9B8B; font-size: 10px;">สถานะสินค้า</p>
+                                        <p class="uppercase tracking-wider" style="${statusLabelStyle} font-size: 10px;">สถานะสินค้า</p>
                                         <p class="text-xs font-semibold mt-0.5" style="${statusTextStyle}">${shippingStatus}</p>
                                     </div>
-                                    <span class="w-2 h-2 rounded-full" style="background-color: ${isCustoms ? '#D9822B' : '#8C6239'};"></span>
+                                    <span class="w-2 h-2 rounded-full" style="background-color: #8C6239;"></span>
                                 </div>
 
                                 <div id="tracking-box-${index}" class="hidden px-3.5 py-2.5 rounded-xl border flex justify-between items-center" style="background-color: #FFF5F7; border-color: #FFE5EC;">
